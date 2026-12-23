@@ -5,18 +5,33 @@ import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { getDatabase, client } from "./database.js";
 import { env } from "./env.js";
 
+// ============================================
+// Better Auth Configuration
+// ============================================
+
 export const auth = betterAuth({
     appName: "GreenBasket",
 
+    // Backend production URL
     baseURL: env.BETTER_AUTH_URL,
 
     secret: env.BETTER_AUTH_SECRET,
+
+    // ========================================
+    // Database
+    // ========================================
 
     database: mongodbAdapter(getDatabase(), {
         client,
     }),
 
-    trustedOrigins: [env.FRONTEND_URL],
+    // ========================================
+    // Trusted Origins
+    // ========================================
+
+    trustedOrigins: [
+        env.FRONTEND_URL,
+    ],
 
     // ========================================
     // Email and Password Authentication
@@ -36,8 +51,6 @@ export const auth = betterAuth({
             clientId: env.GOOGLE_CLIENT_ID,
             clientSecret: env.GOOGLE_CLIENT_SECRET,
             prompt: "select_account",
-
-            // Sync Google profile information on sign in
             overrideUserInfoOnSignIn: true,
         },
     },
@@ -49,10 +62,7 @@ export const auth = betterAuth({
     account: {
         accountLinking: {
             enabled: true,
-
             trustedProviders: ["google"],
-
-            // Update profile image when linking Google account
             updateUserInfoOnLink: true,
         },
     },
