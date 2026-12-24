@@ -5,46 +5,24 @@ import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { getDatabase, client } from "./database.js";
 import { env } from "./env.js";
 
-// ============================================
-// Better Auth Configuration
-// ============================================
-
 export const auth = betterAuth({
     appName: "GreenBasket",
 
-    // Backend production URL
     baseURL: env.BETTER_AUTH_URL,
-
     secret: env.BETTER_AUTH_SECRET,
-
-    // ========================================
-    // Database
-    // ========================================
 
     database: mongodbAdapter(getDatabase(), {
         client,
     }),
 
-    // ========================================
-    // Trusted Origins
-    // ========================================
-
     trustedOrigins: [
         env.FRONTEND_URL,
     ],
-
-    // ========================================
-    // Email and Password Authentication
-    // ========================================
 
     emailAndPassword: {
         enabled: true,
         minPasswordLength: 6,
     },
-
-    // ========================================
-    // Google Authentication
-    // ========================================
 
     socialProviders: {
         google: {
@@ -55,10 +33,6 @@ export const auth = betterAuth({
         },
     },
 
-    // ========================================
-    // Account Linking
-    // ========================================
-
     account: {
         accountLinking: {
             enabled: true,
@@ -66,10 +40,6 @@ export const auth = betterAuth({
             updateUserInfoOnLink: true,
         },
     },
-
-    // ========================================
-    // User Additional Fields
-    // ========================================
 
     user: {
         additionalFields: {
@@ -79,13 +49,22 @@ export const auth = betterAuth({
                 defaultValue: "CUSTOMER",
                 input: false,
             },
-
             status: {
                 type: "string",
                 required: false,
                 defaultValue: "ACTIVE",
                 input: false,
             },
+        },
+    },
+
+    // Cross-site cookie configuration
+    advanced: {
+        defaultCookieAttributes: {
+            sameSite: "none",
+            secure: true,
+            httpOnly: true,
+            partitioned: true,
         },
     },
 });
