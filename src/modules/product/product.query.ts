@@ -9,6 +9,10 @@ export interface ProductQueryParams {
     sort?: string | undefined;
     minPrice?: string | number | undefined;
     maxPrice?: string | number | undefined;
+
+    // Random sorting and discount filtering
+    shuffleSeed?: string | number;
+    discountOnly?: string;
 }
 
 export const buildProductFilter = (params: ProductQueryParams) => {
@@ -73,6 +77,9 @@ export const getProductSort = (sort?: string) => {
 
         case "name":
             return { name: 1 };
+
+        case "random":
+            return { _id: 1 };
 
         case "newest":
         default:

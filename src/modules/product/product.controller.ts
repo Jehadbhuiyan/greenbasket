@@ -632,6 +632,8 @@ export const deleteProduct = async (
 };
 
 // Get Public Products
+// Get Public Products
+// Get Public Products
 export const getPublicProductsController = async (
     req: Request,
     res: Response,
@@ -645,25 +647,48 @@ export const getPublicProductsController = async (
             sort,
             page,
             limit,
+            shuffleSeed,
+            discountOnly,
         } = req.query;
 
         const params: ProductQueryParams = {
-            search: typeof search === "string" ? search : undefined,
-            category:
-                typeof category === "string" ? category : undefined,
-            minPrice:
-                typeof minPrice === "string" && minPrice.trim() !== ""
-                    ? Number(minPrice)
-                    : undefined,
-            maxPrice:
-                typeof maxPrice === "string" && maxPrice.trim() !== ""
-                    ? Number(maxPrice)
-                    : undefined,
-            sort: typeof sort === "string" ? sort : undefined,
-            page:
-                typeof page === "string" ? Number(page) : undefined,
-            limit:
-                typeof limit === "string" ? Number(limit) : undefined,
+            ...(typeof search === "string" && {
+                search,
+            }),
+
+            ...(typeof category === "string" && {
+                category,
+            }),
+
+            ...(typeof minPrice === "string" &&
+                minPrice.trim() !== "" && {
+                minPrice: Number(minPrice),
+            }),
+
+            ...(typeof maxPrice === "string" &&
+                maxPrice.trim() !== "" && {
+                maxPrice: Number(maxPrice),
+            }),
+
+            ...(typeof sort === "string" && {
+                sort,
+            }),
+
+            ...(typeof page === "string" && {
+                page: Number(page),
+            }),
+
+            ...(typeof limit === "string" && {
+                limit: Number(limit),
+            }),
+
+            ...(typeof shuffleSeed === "string" && {
+                shuffleSeed,
+            }),
+
+            ...(typeof discountOnly === "string" && {
+                discountOnly,
+            }),
         };
 
         const result = await getPublicProducts(params);
@@ -682,7 +707,6 @@ export const getPublicProductsController = async (
         });
     }
 };
-
 // Get Public Product By ID
 export const getPublicProductByIdController = async (
     req: Request,
