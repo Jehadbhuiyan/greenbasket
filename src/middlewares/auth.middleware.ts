@@ -5,7 +5,10 @@ import { fromNodeHeaders } from "better-auth/node";
 import { auth } from "../config/auth.js";
 import { getDatabase } from "../config/database.js";
 
-// Better Auth session types
+// ============================================
+// Better Auth Session Types
+// ============================================
+
 type AuthSession = NonNullable<
     Awaited<ReturnType<typeof auth.api.getSession>>
 >;
@@ -63,7 +66,8 @@ export const authenticate = async (
         if (user?.status === "BLOCKED") {
             res.status(403).json({
                 success: false,
-                message: "Your account has been blocked. Please contact the administrator.",
+                message:
+                    "Your account has been blocked. Please contact the administrator.",
             });
             return;
         }
@@ -90,36 +94,4 @@ export const authenticate = async (
             message: "Authentication failed",
         });
     }
-};
-
-
-
-/**
- * Role-Based Authorization Middleware
- */
-
-export const authorize = (...allowedRoles: string[]) => {
-    return (
-        req: Request,
-        res: Response,
-        next: NextFunction,
-    ): void => {
-        if (!req.user) {
-            res.status(401).json({
-                success: false,
-                message: "Unauthorized. Please login first.",
-            });
-            return;
-        }
-
-        if (!allowedRoles.includes(req.user.role)) {
-            res.status(403).json({
-                success: false,
-                message: "Forbidden. You do not have permission to access this resource.",
-            });
-            return;
-        }
-
-        next();
-    };
 };
