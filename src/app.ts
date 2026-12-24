@@ -22,6 +22,7 @@ import adminRoute from "./modules/admin/admin.route.js";
 import settingsRoute from "./modules/settings/settings.route.js";
 import managerRoute from "./modules/manager/manager.route.js";
 import aiRoute from "./modules/ai/ai.route.js";
+import offerRoute from "./modules/offer/offer.route.js";
 
 // ============================================
 // Express Application
@@ -127,6 +128,7 @@ app.use("/api/admin", adminRoute);
 app.use("/api/settings", settingsRoute);
 app.use("/api/manager", managerRoute);
 app.use("/api/ai", aiRoute);
+app.use("/api/offers", offerRoute);
 
 // ============================================
 // API 404 Handler
