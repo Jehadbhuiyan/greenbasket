@@ -5,9 +5,6 @@ import express, {
 import cors from "cors";
 import { toNodeHandler } from "better-auth/node";
 
-import { authenticate } from "./middlewares/auth.middleware.js";
-import { authorize } from "./middlewares/role.middleware.js";
-
 import { env } from "./config/env.js";
 import { auth } from "./config/auth.js";
 import { connectDatabase } from "./config/database.js";
@@ -130,39 +127,6 @@ app.use("/api/admin", adminRoute);
 app.use("/api/settings", settingsRoute);
 app.use("/api/manager", managerRoute);
 app.use("/api/ai", aiRoute);
-
-// ============================================
-// Protected Test Route
-// ============================================
-
-app.get(
-    "/api/test/protected",
-    authenticate,
-    (req, res) => {
-        res.status(200).json({
-            success: true,
-            message: "You are authenticated",
-            user: req.user,
-        });
-    },
-);
-
-// ============================================
-// Store Manager Only Test Route
-// ============================================
-
-app.get(
-    "/api/test/manager",
-    authenticate,
-    authorize("STORE_MANAGER"),
-    (req, res) => {
-        res.status(200).json({
-            success: true,
-            message: "Welcome Store Manager",
-            user: req.user,
-        });
-    },
-);
 
 // ============================================
 // API 404 Handler
