@@ -58,13 +58,11 @@ export const auth = betterAuth({
         },
     },
 
-    // Cross-site cookie configuration
     advanced: {
         defaultCookieAttributes: {
             sameSite: "none",
             secure: true,
             httpOnly: true,
-            partitioned: true,
         },
     },
 });
