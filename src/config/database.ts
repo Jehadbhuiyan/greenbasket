@@ -55,13 +55,7 @@ export const connectDatabase = async (): Promise<Db> => {
 };
 
 export const getDatabase = (): Db => {
-    if (!database) {
-        throw new Error(
-            "Database is not connected. Call connectDatabase() first.",
-        );
-    }
-
-    return database;
+    return database ?? client.db(env.DATABASE_NAME);
 };
 
 export { client };
